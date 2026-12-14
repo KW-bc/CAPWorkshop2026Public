@@ -1,5 +1,6 @@
 import cds from '@sap/cds'
 import Loans_Draft_Create_Before_Logic from './code/AdminService/Loans-draft-create-before-logic.js'
+import Loans_Read_After_Logic from './code/AdminService/Loans-read-after-logic.js'
 
 export class AdminService extends cds.ApplicationService { init() {
 
@@ -14,9 +15,7 @@ export class AdminService extends cds.ApplicationService { init() {
   this.before ('CREATE', Loans.drafts, async (req) => await Loans_Draft_Create_Before_Logic(req))
 
   // Loans.drafts: damit der Handler auch im Bearbeitungsmodus (Draft) durchlaufen wird
-  this.after ('READ', [Loans, Loans.drafts], async (loans, req) => {
-    console.log('After READ Loans', loans)
-  })
+  this.after ('READ', [Loans, Loans.drafts], async (loans, req) => await Loans_Read_After_Logic(loans, req))
   this.before (['CREATE', 'UPDATE'], Books, async (req) => {
     console.log('Before CREATE/UPDATE Books', req.data)
   })
