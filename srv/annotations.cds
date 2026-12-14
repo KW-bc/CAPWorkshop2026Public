@@ -10,3 +10,4 @@ using from './annotations/CustomerService/validation';
 using from './annotations/AdminService/auth';
 using from './annotations/AdminService/labels';
 using from './annotations/AdminService/validation';
+using from './annotations/AdminService/changes';
