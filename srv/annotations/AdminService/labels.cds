@@ -9,4 +9,5 @@ annotate AdminService.Loans with {
     expectedReturn @title: 'Rückgabe bis';
     returnDate     @title: 'Zurückgegeben am';
     status         @title: 'Status';
+    daysUntilDue   @title: 'Tage bis Rückgabe';
 };

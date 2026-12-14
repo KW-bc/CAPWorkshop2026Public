@@ -39,6 +39,10 @@ annotate service.Loans with @(
                               else 0
                           end),
         },
+        {
+            $Type: 'UI.DataField',
+            Value: daysUntilDue,
+        },
     ],
     UI.FieldGroup #GeneratedGroup: {
         $Type: 'UI.FieldGroupType',
@@ -66,6 +70,10 @@ annotate service.Loans with @(
             {
                 $Type: 'UI.DataField',
                 Value: status,
+            },
+            {
+                $Type: 'UI.DataField',
+                Value: daysUntilDue,
             },
         ],
     },

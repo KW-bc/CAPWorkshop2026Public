@@ -8,7 +8,8 @@ service AdminService {
         projection on db.Loans {
             *,
             book.name         as bookTitle,
-            customer.fullName as customerName
+            customer.fullName as customerName,
+            virtual null      as daysUntilDue : Integer // wird NICHT auf der DB gespeichert/berechnet -> Custom Handler
         };
 
     entity Books     as projection on db.Books;

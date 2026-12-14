@@ -1,42 +1,19 @@
-# Aufgabe 5: Annotations für den AdminService
+# Aufgabe 6: Virtuelles Feld im Custom Handler befüllen
 
-Gemeinsam haben wir für die **Books im CustomerService** Labels, Validierungen und eine farbige Spalte (Criticality) in der Customer App gebaut.
-Machen Sie jetzt das Gleiche für die **Loans im AdminService**.
+Im AdminService gibt es bei Loans das virtuelle Feld `daysUntilDue`.
+Es wird nicht auf der Datenbank gespeichert. In der App ist die Spalte deshalb noch leer.
 
-## Labels (`@title`)
+Befüllen Sie `daysUntilDue` im After-READ-Handler für Loans:
 
-| Feld             | Label            |
-| ---------------- | ---------------- |
-| `book`           | Buch             |
-| `bookTitle`      | Buchtitel        |
-| `customer`       | Kunde            |
-| `customerName`   | Kunde            |
-| `loanDate`       | Ausgeliehen am   |
-| `expectedReturn` | Rückgabe bis     |
-| `returnDate`     | Zurückgegeben am |
-| `status`         | Status           |
+- Anzahl Tage von heute bis `expectedReturn` (negativ = überfällig)
+- `null`, wenn das Buch schon zurückgegeben wurde (`status` ist `'RETURNED'`)
 
-## Validierungen
-
-- `book`, `customer`, `loanDate` und `expectedReturn` sind Pflichtfelder
-- `expectedReturn` darf nicht vor `loanDate` liegen. Meldung: „Die Rückgabe muss nach dem Ausleihdatum liegen.“
-
-## Criticality in der Admin App
-
-Die Spalte `status` in der Tabelle wird farbig:
-
-- `RETURNED` grün
-- `OVERDUE` rot
-- sonst neutral
+Halten Sie sich an unsere Konvention: Die Logik kommt in eine eigene Datei `srv/code/AdminService/Loans-read-after-logic.js`. Im Handler [srv/AdminService.js](srv/AdminService.js) wird sie nur importiert und im schon generierten `this.after('READ', [Loans, Loans.drafts], ...)` aufgerufen.
 
 ## Tipps
 
-- Vorlage: [srv/annotations/CustomerService/labels.cds](srv/annotations/CustomerService/labels.cds), [srv/annotations/CustomerService/validation.cds](srv/annotations/CustomerService/validation.cds) und die Spalte `stock` in [app/customer_app/annotations.cds](app/customer_app/annotations.cds)
-- Ordnerstruktur beachten: `srv/annotations/AdminService/...`
-- Zwei Felder vergleichen: `@assert` mit `case when expectedReturn < loanDate then '...' end`
-- Criticality-Werte: 0 = neutral, 1 = rot, 2 = gelb, 3 = grün
-
-## Testen
-
-- Admin App: Labels in Tabelle und Object Page, farbiger Status
-- Neue Ausleihe mit Rückgabe vor dem Ausleihdatum anlegen → Fehlermeldung beim Speichern
+- `loans` ist ein Array, bei einem einzelnen Datensatz (Object Page) ein Objekt:
+  `const list = Array.isArray(loans) ? loans : [loans]`
+- Einfach jedem Loan die Property setzen: `loan.daysUntilDue = ...`
+- Ein Tag in Millisekunden: `1000 * 60 * 60 * 24`
+- Debuggen: Breakpoint setzen, im JavaScript Debug Terminal `cds watch` starten
