@@ -1,26 +1,16 @@
-# Aufgabe 1: Domain Model erweitern
+# Aufgabe 2: AdminService anlegen
 
-Books und Authors sind schon in [db/schema.cds](db/schema.cds) angelegt.
+Den CustomerService haben wir gemeinsam gebaut ([srv/CustomerService.cds](srv/CustomerService.cds)).
 
-Erweitern Sie das Datenmodell um zwei Entitäten:
+Legen Sie jetzt einen zweiten Service an: `srv/AdminService.cds`
 
-**Customers**
-
-- `ID`, `firstName`, `lastName`, `email`, `phone`, `address`
-- Verbindung zu den Ausleihen (Loans) des Kunden
-
-**Loans**
-
-- `ID`, `loanDate`, `expectedReturn`, `returnDate`
-- Verbindung zu genau einem Buch (Books)
-- Verbindung zu genau einem Kunden (Customers)
-
-## Tipps
-
-- Schauen Sie sich an, wie Books und Authors miteinander verbunden sind.
+- Pfad: `service/AdminService`
+- Der Admin darf alles sehen: Books, Authors, Customers und Loans
+- Bei Loans sollen zusätzlich direkt angezeigt werden:
+  - `bookTitle`: der Titel (`name`) des ausgeliehenen Buchs
+  - `customerName`: der volle Name (`fullName`) des Kunden
 
 ## Prüfen
 
-```sh
-cds compile db --to sql
-```
+- `cds watch` → <http://localhost:4004>
+- `cds compile srv --to sql`: Welches SQL entsteht für Loans?

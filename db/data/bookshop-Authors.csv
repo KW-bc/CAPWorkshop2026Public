@@ -1,0 +1,10 @@
+ID,firstName,lastName,dateOfBirth,description,createdAt,createdBy,modifiedAt,modifiedBy
+8cc99385-f6b5-4652-9c2d-0a59276d2641,John Ronald Reuel,Tolkien,1892-01-03,Britischer Schriftsteller und Philologe; Schöpfer von Mittelerde.,2026-01-10T08:00:00Z,admin@adesso.de,2026-01-10T08:00:00Z,admin@adesso.de
+503eabf2-babc-4ed2-88f3-e366d2be22ce,Joanne,Rowling,1965-07-31,Britische Autorin der Harry-Potter-Reihe.,2026-01-10T08:01:00Z,admin@adesso.de,2026-01-10T08:01:00Z,admin@adesso.de
+dd133cae-6b16-4383-bdd1-1d99243547bd,Eric Arthur,Blair,1903-06-25,Britischer Autor und Journalist; bekannt unter dem Pseudonym George Orwell.,2026-01-10T08:02:00Z,admin@adesso.de,2026-01-10T08:02:00Z,admin@adesso.de
+61d31186-08c5-4ee3-89b0-19f924a36d5d,Jane,Austen,1775-12-16,Englische Romanautorin der Regency-Ära.,2026-01-10T08:03:00Z,admin@adesso.de,2026-01-10T08:03:00Z,admin@adesso.de
+be0616c8-5060-41a3-b7c0-d638b859d96a,Francis Scott,Fitzgerald,1896-09-24,US-amerikanischer Autor der Jazz-Age-Generation.,2026-01-10T08:04:00Z,admin@adesso.de,2026-01-10T08:04:00Z,admin@adesso.de
+af6f28ce-edae-40af-b021-6fd75290fa28,Fjodor,Dostojewski,1821-11-11,Russischer Romanautor und Philosoph.,2026-01-10T08:05:00Z,admin@adesso.de,2026-01-10T08:05:00Z,admin@adesso.de
+e2043e0f-84af-4ac3-8328-3fa34de364bc,Nelle Harper,Lee,1926-04-28,US-amerikanische Autorin; bekannt für To Kill a Mockingbird.,2026-01-10T08:06:00Z,admin@adesso.de,2026-01-10T08:06:00Z,admin@adesso.de
+1ef1ae8c-524e-4411-b327-2fadf46a4021,Aldous,Huxley,1894-07-26,Britischer Schriftsteller und Philosoph.,2026-01-10T08:07:00Z,admin@adesso.de,2026-01-10T08:07:00Z,admin@adesso.de
+c036e8bd-d44f-4367-894e-57e23ac6e852,Hermann,Hesse,1877-07-02,Deutsch-schweizerischer Schriftsteller und Nobelpreisträger.,2026-01-10T08:08:00Z,admin@adesso.de,2026-01-10T08:08:00Z,admin@adesso.de

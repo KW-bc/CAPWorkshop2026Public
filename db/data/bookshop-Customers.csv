@@ -1,0 +1,11 @@
+ID,firstName,lastName,dateOfBirth,email,phone,address,createdAt,createdBy,modifiedAt,modifiedBy
+b8e5d231-8dbf-4f3e-a013-c49a4330e6fa,Anna,Schneider,1990-04-12,anna.schneider@example.com,+49 231 1234567,"Königswall 12, 44137 Dortmund",2026-02-01T10:00:00Z,admin@adesso.de,2026-02-01T10:00:00Z,admin@adesso.de
+98af4389-7ef6-49c0-8c00-ba439b956047,Lukas,Becker,1985-09-30,lukas.becker@example.com,+49 231 2345678,"Hansastraße 4, 44137 Dortmund",2026-02-01T10:05:00Z,admin@adesso.de,2026-02-01T10:05:00Z,admin@adesso.de
+f426f479-54d5-4c08-b496-6bf7deb7f4c9,Sophie,Wagner,1995-11-08,sophie.wagner@example.com,+49 231 3456789,"Brückstraße 30, 44135 Dortmund",2026-02-01T10:10:00Z,admin@adesso.de,2026-02-01T10:10:00Z,admin@adesso.de
+68a63a35-aef2-4b61-8714-5c078c499909,Maximilian,Hoffmann,1978-02-19,max.hoffmann@example.com,+49 231 4567890,"Westenhellweg 102, 44137 Dortmund",2026-02-01T10:15:00Z,admin@adesso.de,2026-02-01T10:15:00Z,admin@adesso.de
+3bad31ec-a02a-4701-b56c-bf3e917a58e9,Laura,Schulz,2000-07-22,laura.schulz@example.com,+49 231 5678901,"Ostenhellweg 50, 44135 Dortmund",2026-02-01T10:20:00Z,admin@adesso.de,2026-02-01T10:20:00Z,admin@adesso.de
+b6f8e7d0-d51a-4637-a7c2-86fc0ecd87e7,Jonas,Fischer,1992-12-03,jonas.fischer@example.com,+49 231 6789012,"Kampstraße 47, 44137 Dortmund",2026-02-01T10:25:00Z,admin@adesso.de,2026-02-01T10:25:00Z,admin@adesso.de
+8927c792-09ee-4e2c-88f9-11b281a0e1aa,Marie,Weber,1988-05-17,marie.weber@example.com,+49 231 7890123,"Rheinische Straße 22, 44137 Dortmund",2026-02-01T10:30:00Z,admin@adesso.de,2026-02-01T10:30:00Z,admin@adesso.de
+8cc6cafd-0a9e-470e-ac90-5026ee078f05,Felix,Meyer,1983-08-25,felix.meyer@example.com,+49 231 8901234,"Hohe Straße 17, 44139 Dortmund",2026-02-01T10:35:00Z,admin@adesso.de,2026-02-01T10:35:00Z,admin@adesso.de
+1c84567d-f353-4a14-9904-2f71de280ef3,Emma,Klein,1997-03-09,emma.klein@example.com,+49 231 9012345,"Märkische Straße 8, 44141 Dortmund",2026-02-01T10:40:00Z,admin@adesso.de,2026-02-01T10:40:00Z,admin@adesso.de
+10b206f8-a2db-42d5-a1bd-93b9def8610f,Paul,Richter,1975-10-14,paul.richter@example.com,+49 231 0123456,"Lindemannstraße 75, 44137 Dortmund",2026-02-01T10:45:00Z,admin@adesso.de,2026-02-01T10:45:00Z,admin@adesso.de
