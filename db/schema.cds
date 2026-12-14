@@ -20,3 +20,25 @@ entity Authors {
         books       : Association to many Books
                           on books.author = $self;
 }
+
+entity Customers {
+    key ID        : UUID;
+        firstName : String;
+        lastName  : String;
+        email     : String;
+        phone     : String;
+        address   : String;
+
+        loans     : Association to many Loans
+                        on loans.customer = $self;
+}
+
+entity Loans {
+    key ID             : UUID;
+        loanDate       : Date;
+        expectedReturn : Date;
+        returnDate     : Date;
+
+        book           : Association to one Books;
+        customer       : Association to one Customers;
+}
