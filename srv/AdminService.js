@@ -7,7 +7,8 @@ export class AdminService extends cds.ApplicationService { init() {
   this.before (['CREATE', 'UPDATE'], Loans, async (req) => {
     console.log('Before CREATE/UPDATE Loans', req.data)
   })
-  this.after ('READ', Loans, async (loans, req) => {
+  // Loans.drafts: damit der Handler auch im Bearbeitungsmodus (Draft) durchlaufen wird
+  this.after ('READ', [Loans, Loans.drafts], async (loans, req) => {
     console.log('After READ Loans', loans)
   })
   this.before (['CREATE', 'UPDATE'], Books, async (req) => {
