@@ -1,0 +1,97 @@
+@server=http://localhost:4004
+@username=alice
+@password=admin
+
+
+### Books
+# @name Books_GET
+GET {{server}}/odata/v4/service/CustomerService/Books
+Authorization: Basic {{username}}:{{password}}
+
+
+### Books
+# @name Books_POST
+POST {{server}}/odata/v4/service/CustomerService/Books
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "14056335-e519-4689-b5dc-be24c4d75606",
+  "name": "name-14056335",
+  "description": "description-14056335",
+  "isbn": "isbn-14056335",
+  "stock": 28,
+  "price": 324.88,
+  "author": {
+    "ID": "29121280-5314-48b6-90c4-6d126ed14a0c"
+  }
+}
+
+
+### Books
+# @name Books_PATCH
+PATCH {{server}}/odata/v4/service/CustomerService/Books/14056335-e519-4689-b5dc-be24c4d75606
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "14056335-e519-4689-b5dc-be24c4d75606",
+  "name": "name-14056335",
+  "description": "description-14056335",
+  "isbn": "isbn-14056335",
+  "stock": 28,
+  "price": 324.88,
+  "author": {
+    "ID": "29121280-5314-48b6-90c4-6d126ed14a0c"
+  }
+}
+
+
+### Books
+# @name Books_DELETE
+DELETE {{server}}/odata/v4/service/CustomerService/Books/14056335-e519-4689-b5dc-be24c4d75606
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Authors
+# @name Authors_GET
+GET {{server}}/odata/v4/service/CustomerService/Authors
+Authorization: Basic {{username}}:{{password}}
+
+
+### Authors
+# @name Authors_POST
+POST {{server}}/odata/v4/service/CustomerService/Authors
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29121280-5314-48b6-90c4-6d126ed14a0c",
+  "description": "description-29121280",
+  "firstName": "firstName-29121280",
+  "lastName": "lastName-29121280",
+  "dateOfBirth": "2010-09-15"
+}
+
+
+### Authors
+# @name Authors_PATCH
+PATCH {{server}}/odata/v4/service/CustomerService/Authors/29121280-5314-48b6-90c4-6d126ed14a0c
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29121280-5314-48b6-90c4-6d126ed14a0c",
+  "description": "description-29121280",
+  "firstName": "firstName-29121280",
+  "lastName": "lastName-29121280",
+  "dateOfBirth": "2010-09-15"
+}
+
+
+### Authors
+# @name Authors_DELETE
+DELETE {{server}}/odata/v4/service/CustomerService/Authors/29121280-5314-48b6-90c4-6d126ed14a0c
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}

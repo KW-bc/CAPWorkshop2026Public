@@ -1,16 +1,20 @@
-# Aufgabe 2: AdminService anlegen
+# Aufgabe 3: AdminService absichern
 
-Den CustomerService haben wir gemeinsam gebaut ([srv/CustomerService.cds](srv/CustomerService.cds)).
+Den CustomerService haben wir gemeinsam abgesichert: Nur angemeldete Benutzer dürfen zugreifen.
 
-Legen Sie jetzt einen zweiten Service an: `srv/AdminService.cds`
+Sichern Sie jetzt den AdminService ab: Nur Benutzer mit der Rolle `admin` dürfen zugreifen.
 
-- Pfad: `service/AdminService`
-- Der Admin darf alles sehen: Books, Authors, Customers und Loans
-- Bei Loans sollen zusätzlich direkt angezeigt werden:
-  - `bookTitle`: der Titel (`name`) des ausgeliehenen Buchs
-  - `customerName`: der volle Name (`fullName`) des Kunden
+- Halten Sie sich an unsere Ordnerstruktur: `srv/annotations/<Service>/auth.cds`
 
-## Prüfen
+## Testen
 
-- `cds watch` → <http://localhost:4004>
-- `cds compile srv --to sql`: Welches SQL entsteht für Loans?
+```sh
+cds watch --profile hybrid
+```
+
+| User  | Passwort | Rolle   |
+| ----- | -------- | ------- |
+| alice | admin    | admin   |
+| bob   | user     | (keine) |
+
+Testen Sie über [test/http/AdminService.http](test/http/AdminService.http) oder im Browser.

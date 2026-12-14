@@ -11,5 +11,29 @@
   "scripts": {
     "start": "cds-serve"
   },
+  "cds": {
+    "requires": {
+      "auth": {
+        "[development]": {
+          "kind": "dummy"
+        },
+        "[hybrid]": {
+          "kind": "mocked",
+          "users": {
+            "alice": {
+              "password": "admin",
+              "roles": [
+                "admin"
+              ]
+            },
+            "bob": {
+              "password": "user",
+              "roles": []
+            }
+          }
+        }
+      }
+    }
+  },
   "private": true
 }

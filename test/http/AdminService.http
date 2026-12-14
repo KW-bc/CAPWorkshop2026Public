@@ -1,0 +1,199 @@
+@server=http://localhost:4004
+@username=alice
+@password=admin
+
+
+### Loans
+# @name Loans_GET
+GET {{server}}/odata/v4/service/AdminService/Loans
+Authorization: Basic {{username}}:{{password}}
+
+
+### Loans
+# @name Loans_POST
+POST {{server}}/odata/v4/service/AdminService/Loans
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "17161926-01e9-4a82-ad98-481c01f0d812",
+  "loanDate": "2021-11-04",
+  "expectedReturn": "2000-06-16",
+  "returnDate": "2015-05-14",
+  "book": {
+    "ID": "10644244-a444-4ed3-80a4-5cf7ff0d818d"
+  },
+  "customer": {
+    "ID": "29182294-5982-4e58-8512-fa8241c60fb7"
+  },
+  "bookTitle": "bookTitle-17161"
+}
+
+
+### Loans
+# @name Loans_PATCH
+PATCH {{server}}/odata/v4/service/AdminService/Loans/17161926-01e9-4a82-ad98-481c01f0d812
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "17161926-01e9-4a82-ad98-481c01f0d812",
+  "loanDate": "2021-11-04",
+  "expectedReturn": "2000-06-16",
+  "returnDate": "2015-05-14",
+  "book": {
+    "ID": "10644244-a444-4ed3-80a4-5cf7ff0d818d"
+  },
+  "customer": {
+    "ID": "29182294-5982-4e58-8512-fa8241c60fb7"
+  },
+  "bookTitle": "bookTitle-17161"
+}
+
+
+### Loans
+# @name Loans_DELETE
+DELETE {{server}}/odata/v4/service/AdminService/Loans/17161926-01e9-4a82-ad98-481c01f0d812
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Books
+# @name Books_GET
+GET {{server}}/odata/v4/service/AdminService/Books
+Authorization: Basic {{username}}:{{password}}
+
+
+### Books
+# @name Books_POST
+POST {{server}}/odata/v4/service/AdminService/Books
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "10644244-a444-4ed3-80a4-5cf7ff0d818d",
+  "name": "name-10644244",
+  "description": "description-10644244",
+  "isbn": "isbn-10644244",
+  "stock": 81,
+  "price": 575.69,
+  "author": {
+    "ID": "30045357-0497-4b53-8db4-6bbd05c3076f"
+  }
+}
+
+
+### Books
+# @name Books_PATCH
+PATCH {{server}}/odata/v4/service/AdminService/Books/10644244-a444-4ed3-80a4-5cf7ff0d818d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "10644244-a444-4ed3-80a4-5cf7ff0d818d",
+  "name": "name-10644244",
+  "description": "description-10644244",
+  "isbn": "isbn-10644244",
+  "stock": 81,
+  "price": 575.69,
+  "author": {
+    "ID": "30045357-0497-4b53-8db4-6bbd05c3076f"
+  }
+}
+
+
+### Books
+# @name Books_DELETE
+DELETE {{server}}/odata/v4/service/AdminService/Books/10644244-a444-4ed3-80a4-5cf7ff0d818d
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Authors
+# @name Authors_GET
+GET {{server}}/odata/v4/service/AdminService/Authors
+Authorization: Basic {{username}}:{{password}}
+
+
+### Authors
+# @name Authors_POST
+POST {{server}}/odata/v4/service/AdminService/Authors
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "30045357-0497-4b53-8db4-6bbd05c3076f",
+  "description": "description-30045357",
+  "firstName": "firstName-30045357",
+  "lastName": "lastName-30045357",
+  "dateOfBirth": "2012-09-16"
+}
+
+
+### Authors
+# @name Authors_PATCH
+PATCH {{server}}/odata/v4/service/AdminService/Authors/30045357-0497-4b53-8db4-6bbd05c3076f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "30045357-0497-4b53-8db4-6bbd05c3076f",
+  "description": "description-30045357",
+  "firstName": "firstName-30045357",
+  "lastName": "lastName-30045357",
+  "dateOfBirth": "2012-09-16"
+}
+
+
+### Authors
+# @name Authors_DELETE
+DELETE {{server}}/odata/v4/service/AdminService/Authors/30045357-0497-4b53-8db4-6bbd05c3076f
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+
+### Customers
+# @name Customers_GET
+GET {{server}}/odata/v4/service/AdminService/Customers
+Authorization: Basic {{username}}:{{password}}
+
+
+### Customers
+# @name Customers_POST
+POST {{server}}/odata/v4/service/AdminService/Customers
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29182294-5982-4e58-8512-fa8241c60fb7",
+  "email": "email-29182294",
+  "phone": "phone-29182294",
+  "address": "address-29182294",
+  "firstName": "firstName-29182294",
+  "lastName": "lastName-29182294",
+  "dateOfBirth": "2012-01-31"
+}
+
+
+### Customers
+# @name Customers_PATCH
+PATCH {{server}}/odata/v4/service/AdminService/Customers/29182294-5982-4e58-8512-fa8241c60fb7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{
+  "ID": "29182294-5982-4e58-8512-fa8241c60fb7",
+  "email": "email-29182294",
+  "phone": "phone-29182294",
+  "address": "address-29182294",
+  "firstName": "firstName-29182294",
+  "lastName": "lastName-29182294",
+  "dateOfBirth": "2012-01-31"
+}
+
+
+### Customers
+# @name Customers_DELETE
+DELETE {{server}}/odata/v4/service/AdminService/Customers/29182294-5982-4e58-8512-fa8241c60fb7
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
