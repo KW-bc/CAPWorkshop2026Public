@@ -8,3 +8,5 @@ using from './annotations/CustomerService/validation';
 
 // AdminService
 using from './annotations/AdminService/auth';
+using from './annotations/AdminService/labels';
+using from './annotations/AdminService/validation';

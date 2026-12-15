@@ -31,8 +31,13 @@ annotate service.Loans with @(
             Value: expectedReturn,
         },
         {
-            $Type: 'UI.DataField',
-            Value: status,
+            $Type      : 'UI.DataField',
+            Value      : status,
+            Criticality: (case
+                              when status = 'RETURNED' then 3 // grün
+                              when status = 'OVERDUE'  then 1 // rot
+                              else 0
+                          end),
         },
     ],
     UI.FieldGroup #GeneratedGroup: {
