@@ -3,6 +3,7 @@ using {bookshop as db} from '../db/schema';
 @path: 'service/AdminService'
 service AdminService {
 
+    @odata.draft.enabled
     entity Loans     as
         projection on db.Loans {
             *,
