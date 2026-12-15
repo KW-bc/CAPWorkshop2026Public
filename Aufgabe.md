@@ -12,6 +12,8 @@ Halten Sie sich an unsere Konvention: Die Logik kommt in eine eigene Datei `srv/
 
 ## Tipps
 
+- Als Vorlage dient der Before-CREATE-Handler für `Loans.drafts`, den wir gemeinsam gebaut haben: [srv/code/AdminService/Loans-draft-create-before-logic.js](srv/code/AdminService/Loans-draft-create-before-logic.js)
+- Ein After-Handler bekommt das Ergebnis als ersten Parameter: `export default async function (loans, req)`
 - `loans` ist ein Array, bei einem einzelnen Datensatz (Object Page) ein Objekt:
   `const list = Array.isArray(loans) ? loans : [loans]`
 - Einfach jedem Loan die Property setzen: `loan.daysUntilDue = ...`

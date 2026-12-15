@@ -1,4 +1,5 @@
 import cds from '@sap/cds'
+import Loans_Draft_Create_Before_Logic from './code/AdminService/Loans-draft-create-before-logic.js'
 
 export class AdminService extends cds.ApplicationService { init() {
 
@@ -7,6 +8,11 @@ export class AdminService extends cds.ApplicationService { init() {
   this.before (['CREATE', 'UPDATE'], Loans, async (req) => {
     console.log('Before CREATE/UPDATE Loans', req.data)
   })
+
+  // Referenz: Default-Werte beim Anlegen
+  // "Erstellen" in Fiori legt zuerst einen Entwurf an -> CREATE auf Loans.drafts
+  this.before ('CREATE', Loans.drafts, async (req) => await Loans_Draft_Create_Before_Logic(req))
+
   // Loans.drafts: damit der Handler auch im Bearbeitungsmodus (Draft) durchlaufen wird
   this.after ('READ', [Loans, Loans.drafts], async (loans, req) => {
     console.log('After READ Loans', loans)
