@@ -158,3 +158,17 @@ annotate service.Loans with {
         ],
     }
 };
+
+// Nach der Action die geänderten Felder neu laden
+annotate service.Loans with actions {
+    returnBook @Common.SideEffects: {TargetProperties: [
+        'in/returnDate',
+        'in/status',
+        'in/daysUntilDue'
+    ]};
+    extendLoan @Common.SideEffects: {TargetProperties: [
+        'in/expectedReturn',
+        'in/status',
+        'in/daysUntilDue'
+    ]};
+};
