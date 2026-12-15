@@ -1,21 +1,27 @@
-# Aufgabe 6: Virtuelles Feld im Custom Handler befüllen
+# Aufgabe 7: Bound Action „Ausleihe verlängern“
 
-Im AdminService gibt es bei Loans das virtuelle Feld `daysUntilDue`.
-Es wird nicht auf der Datenbank gespeichert. In der App ist die Spalte deshalb noch leer.
+Gemeinsam haben wir die Bound Action `returnBook` gebaut: Sie setzt bei einer Ausleihe das Rückgabedatum auf heute und meldet den Erfolg mit `req.info`.
 
-Befüllen Sie `daysUntilDue` im After-READ-Handler für Loans:
+Bauen Sie jetzt eine zweite Bound Action `extendLoan` für Loans im AdminService:
 
-- Anzahl Tage von heute bis `expectedReturn` (negativ = überfällig)
-- `null`, wenn das Buch schon zurückgegeben wurde (`status` ist `'RETURNED'`)
-
-Halten Sie sich an unsere Konvention: Die Logik kommt in eine eigene Datei `srv/code/AdminService/Loans-read-after-logic.js`. Im Handler [srv/AdminService.js](srv/AdminService.js) wird sie nur importiert und im schon generierten `this.after('READ', [Loans, Loans.drafts], ...)` aufgerufen.
+- Parameter `days` (Integer): um wie viele Tage verlängert wird
+- `expectedReturn` wird um `days` Tage nach hinten geschoben
+- Fehler, wenn das Buch schon zurückgegeben wurde
+- Fehler, wenn `days` nicht größer als 0 ist
+- Erfolgsmeldung mit dem neuen Rückgabedatum, z. B. „Die Ausleihe wurde um 7 Tage bis 2027-07-07 verlängert.“
+- Button „Verlängern“ in der Admin App (Tabelle und Object Page)
 
 ## Tipps
 
-- Als Vorlage dient der Before-CREATE-Handler für `Loans.drafts`, den wir gemeinsam gebaut haben: [srv/code/AdminService/Loans-draft-create-before-logic.js](srv/code/AdminService/Loans-draft-create-before-logic.js)
-- Ein After-Handler bekommt das Ergebnis als ersten Parameter: `export default async function (loans, req)`
-- `loans` ist ein Array, bei einem einzelnen Datensatz (Object Page) ein Objekt:
-  `const list = Array.isArray(loans) ? loans : [loans]`
-- Einfach jedem Loan die Property setzen: `loan.daysUntilDue = ...`
-- Ein Tag in Millisekunden: `1000 * 60 * 60 * 24`
-- Debuggen: Breakpoint setzen, im JavaScript Debug Terminal `cds watch` starten
+- Vorlage ist `returnBook`: Definition in [srv/AdminService.cds](srv/AdminService.cds), Logik in [srv/code/AdminService/Loans-returnBook-on-logic.js](srv/code/AdminService/Loans-returnBook-on-logic.js), Registrierung in [srv/AdminService.js](srv/AdminService.js), Button in [app/admin_app/annotations.cds](app/admin_app/annotations.cds)
+- Unsere Konvention: Jede Action bekommt wie jeder Handler eine eigene Datei `srv/code/AdminService/<Entity>-<action>-on-logic.js`. Der Handler importiert sie nur und registriert sie.
+- Parameter werden wie bei einer Funktion definiert: `action extendLoan(days : Integer);`
+- Im Handler stehen die Parameter in `req.data`
+- Fehler mit `req.error(...)`, Erfolgsmeldung mit `req.info(...)`: Fiori zeigt beides als Meldung an
+- Datum verschieben: `const due = new Date(loan.expectedReturn); due.setDate(due.getDate() + days)`
+- Für einen Parameter öffnet Fiori automatisch einen Dialog. Ein Label bekommt der Parameter mit `@title`.
+
+## Testen
+
+- In der App eine aktive Ausleihe öffnen und auf „Verlängern“ klicken. Die Erfolgsmeldung erscheint; das neue Datum sehen Sie nach dem Neuladen der Seite.
+- Oder per HTTP, analog zu `Loans_returnBook` in [test/http/AdminService.http](test/http/AdminService.http), mit Body `{ "days": 7 }`

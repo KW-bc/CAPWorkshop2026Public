@@ -197,3 +197,12 @@ Authorization: Basic {{username}}:{{password}}
 DELETE {{server}}/odata/v4/service/AdminService/Customers/29182294-5982-4e58-8512-fa8241c60fb7
 Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
+
+
+### Loans: Bound Action returnBook (aktive Ausleihe aus den Testdaten)
+# @name Loans_returnBook
+POST {{server}}/odata/v4/service/AdminService/Loans(ID=d1b79535-3bc6-4d2d-8472-67d53e1135f2,IsActiveEntity=true)/AdminService.returnBook
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{}

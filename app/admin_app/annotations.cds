@@ -1,6 +1,11 @@
 using AdminService as service from '../../srv/AdminService';
 
 annotate service.Loans with @(
+    UI.Identification         : [{
+        $Type : 'UI.DataFieldForAction',
+        Action: 'AdminService.returnBook',
+        Label : 'Zurückgeben',
+    }, ],
     UI.HeaderInfo             : {
         TypeName      : 'Ausleihe',
         TypeNamePlural: 'Ausleihen',
@@ -14,6 +19,11 @@ annotate service.Loans with @(
         },
     },
     UI.LineItem               : [
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action: 'AdminService.returnBook',
+            Label : 'Zurückgeben',
+        },
         {
             $Type: 'UI.DataField',
             Value: bookTitle,

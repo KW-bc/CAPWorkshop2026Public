@@ -10,6 +10,10 @@ service AdminService {
             book.name         as bookTitle,
             customer.fullName as customerName,
             virtual null      as daysUntilDue : Integer // wird NICHT auf der DB gespeichert/berechnet -> Custom Handler
+        }
+        actions {
+            // Bound Action: wird immer auf genau einer Ausleihe ausgeführt
+            action returnBook();
         };
 
     entity Books     as projection on db.Books;
