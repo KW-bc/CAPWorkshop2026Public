@@ -1,134 +1,125 @@
 using AdminService as service from '../../srv/AdminService';
+
 annotate service.Loans with @(
-    UI.FieldGroup #GeneratedGroup : {
-        $Type : 'UI.FieldGroupType',
+    UI.HeaderInfo             : {
+        TypeName      : 'Ausleihe',
+        TypeNamePlural: 'Ausleihen',
+        Title         : {
+            $Type: 'UI.DataField',
+            Value: bookTitle,
+        },
+        Description   : {
+            $Type: 'UI.DataField',
+            Value: customerName,
+        },
+    },
+    UI.LineItem               : [
+        {
+            $Type: 'UI.DataField',
+            Value: bookTitle,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: customerName,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: loanDate,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: expectedReturn,
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: status,
+        },
+    ],
+    UI.FieldGroup #GeneratedGroup: {
+        $Type: 'UI.FieldGroupType',
         Data : [
             {
-                $Type : 'UI.DataField',
-                Label : 'loanDate',
-                Value : loanDate,
+                $Type: 'UI.DataField',
+                Value: book_ID,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'expectedReturn',
-                Value : expectedReturn,
+                $Type: 'UI.DataField',
+                Value: customer_ID,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'returnDate',
-                Value : returnDate,
+                $Type: 'UI.DataField',
+                Value: loanDate,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'status',
-                Value : status,
+                $Type: 'UI.DataField',
+                Value: expectedReturn,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'bookTitle',
-                Value : bookTitle,
+                $Type: 'UI.DataField',
+                Value: returnDate,
             },
             {
-                $Type : 'UI.DataField',
-                Label : 'customerName',
-                Value : customerName,
+                $Type: 'UI.DataField',
+                Value: status,
             },
         ],
     },
-    UI.Facets : [
-        {
-            $Type : 'UI.ReferenceFacet',
-            ID : 'GeneratedFacet1',
-            Label : 'General Information',
-            Target : '@UI.FieldGroup#GeneratedGroup',
-        },
-    ],
-    UI.LineItem : [
-        {
-            $Type : 'UI.DataField',
-            Label : 'loanDate',
-            Value : loanDate,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'expectedReturn',
-            Value : expectedReturn,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'returnDate',
-            Value : returnDate,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'status',
-            Value : status,
-        },
-        {
-            $Type : 'UI.DataField',
-            Label : 'bookTitle',
-            Value : bookTitle,
-        },
-    ],
+    UI.Facets                 : [{
+        $Type : 'UI.ReferenceFacet',
+        ID    : 'GeneratedFacet1',
+        Label : 'General Information',
+        Target: '@UI.FieldGroup#GeneratedGroup',
+    }, ],
 );
 
 annotate service.Loans with {
-    book @Common.ValueList : {
-        $Type : 'Common.ValueListType',
-        CollectionPath : 'Books',
-        Parameters : [
+    book @Common.Text: book.name
+         @Common.TextArrangement: #TextOnly
+         @Common.ValueList: {
+        $Type         : 'Common.ValueListType',
+        CollectionPath: 'Books',
+        Parameters    : [
             {
-                $Type : 'Common.ValueListParameterInOut',
-                LocalDataProperty : book_ID,
-                ValueListProperty : 'ID',
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: book_ID,
+                ValueListProperty: 'ID',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'name',
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'name',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'description',
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'isbn',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'isbn',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'stock',
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'stock',
             },
         ],
     }
 };
 
 annotate service.Loans with {
-    customer @Common.ValueList : {
-        $Type : 'Common.ValueListType',
-        CollectionPath : 'Customers',
-        Parameters : [
+    customer @Common.Text: customer.fullName
+             @Common.TextArrangement: #TextOnly
+             @Common.ValueList: {
+        $Type         : 'Common.ValueListType',
+        CollectionPath: 'Customers',
+        Parameters    : [
             {
-                $Type : 'Common.ValueListParameterInOut',
-                LocalDataProperty : customer_ID,
-                ValueListProperty : 'ID',
+                $Type            : 'Common.ValueListParameterInOut',
+                LocalDataProperty: customer_ID,
+                ValueListProperty: 'ID',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'firstName',
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'fullName',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'lastName',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'fullName',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'dateOfBirth',
+                $Type            : 'Common.ValueListParameterDisplayOnly',
+                ValueListProperty: 'email',
             },
         ],
     }
 };
-
