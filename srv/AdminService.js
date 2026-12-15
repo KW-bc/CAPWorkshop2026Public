@@ -2,6 +2,7 @@ import cds from '@sap/cds'
 import Loans_Draft_Create_Before_Logic from './code/AdminService/Loans-draft-create-before-logic.js'
 import Loans_Read_After_Logic from './code/AdminService/Loans-read-after-logic.js'
 import Loans_ReturnBook_On_Logic from './code/AdminService/Loans-returnBook-on-logic.js'
+import Loans_ExtendLoan_On_Logic from './code/AdminService/Loans-extendLoan-on-logic.js'
 
 export class AdminService extends cds.ApplicationService { init() {
 
@@ -19,6 +20,7 @@ export class AdminService extends cds.ApplicationService { init() {
   this.after ('READ', [Loans, Loans.drafts], async (loans, req) => await Loans_Read_After_Logic(loans, req))
   // Actions
   this.on ('returnBook', Loans, async (req) => await Loans_ReturnBook_On_Logic(req))
+  this.on ('extendLoan', Loans, async (req) => await Loans_ExtendLoan_On_Logic(req))
 
   this.before (['CREATE', 'UPDATE'], Books, async (req) => {
     console.log('Before CREATE/UPDATE Books', req.data)

@@ -14,6 +14,7 @@ service AdminService {
         actions {
             // Bound Action: wird immer auf genau einer Ausleihe ausgeführt
             action returnBook();
+            action extendLoan(days : Integer @title: 'Anzahl Tage');
         };
 
     entity Books     as projection on db.Books;

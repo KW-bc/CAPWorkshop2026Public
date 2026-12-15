@@ -206,3 +206,12 @@ Content-Type: application/json
 Authorization: Basic {{username}}:{{password}}
 
 {}
+
+
+### Loans: Bound Action extendLoan
+# @name Loans_extendLoan
+POST {{server}}/odata/v4/service/AdminService/Loans(ID=55042639-5662-4e4a-8f52-bdcff6364716,IsActiveEntity=true)/AdminService.extendLoan
+Content-Type: application/json
+Authorization: Basic {{username}}:{{password}}
+
+{ "days": 7 }
