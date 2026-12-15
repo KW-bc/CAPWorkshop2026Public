@@ -3,6 +3,8 @@
 
 // CustomerService
 using from './annotations/CustomerService/auth';
+using from './annotations/CustomerService/labels';
+using from './annotations/CustomerService/validation';
 
 // AdminService
 using from './annotations/AdminService/auth';

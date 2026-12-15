@@ -66,8 +66,13 @@ annotate service.Books with @(
             Value: price,
         },
         {
-            $Type: 'UI.DataField',
-            Value: stock,
+            $Type      : 'UI.DataField',
+            Value      : stock,
+            Criticality: (case
+                              when stock = 0 then 1 // rot
+                              when stock < 5 then 2 // gelb
+                              else 3                // grün
+                          end),
         },
         {
             $Type: 'UI.DataField',

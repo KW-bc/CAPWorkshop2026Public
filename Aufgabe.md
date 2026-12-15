@@ -1,24 +1,42 @@
-# Aufgabe 4: Admin App erzeugen
+# Aufgabe 5: Annotations für den AdminService
 
-Gemeinsam haben wir die **Customer App** erzeugt (Bücher im CustomerService) und danach angepasst.
+Gemeinsam haben wir für die **Books im CustomerService** Labels, Validierungen und eine farbige Spalte (Criticality) in der Customer App gebaut.
+Machen Sie jetzt das Gleiche für die **Loans im AdminService**.
 
-Erzeugen Sie jetzt selbst die **Admin App** für die Ausleihen im AdminService:
+## Labels (`@title`)
 
-1. Im AdminService für `Loans` Draft aktivieren (`@odata.draft.enabled`), damit Ausleihen in der App angelegt und bearbeitet werden können
-2. App mit dem SAP Fiori Application Generator erzeugen:
-   - Template: List Report Page (V4)
-   - Data Source: Local CAP Project, Service `AdminService`
-   - Main Entity: `Loans`
-   - Modulname: `admin_app`, Titel: `Admin App`
-3. App so anpassen wie die Customer App in [app/customer_app/annotations.cds](app/customer_app/annotations.cds):
-   - Die festen `Label`-Einträge entfernen (Labels setzen wir später per `@title`)
-   - Tabelle: `bookTitle`, `customerName`, `loanDate`, `expectedReturn`, `status`
-   - Buch und Kunde mit Namen statt UUID anzeigen (`@Common.Text` mit `@Common.TextArrangement: #TextOnly`)
-   - Kopfzeile der Object Page: Buchtitel als Titel, Kundenname als Beschreibung (`UI.HeaderInfo`)
-4. In der `package.json` die vom Generator ergänzten Einträge `cds-plugin-ui5` und `workspaces` wieder entfernen (wie bei der Customer App)
+| Feld             | Label            |
+| ---------------- | ---------------- |
+| `book`           | Buch             |
+| `bookTitle`      | Buchtitel        |
+| `customer`       | Kunde            |
+| `customerName`   | Kunde            |
+| `loanDate`       | Ausgeliehen am   |
+| `expectedReturn` | Rückgabe bis     |
+| `returnDate`     | Zurückgegeben am |
+| `status`         | Status           |
+
+## Validierungen
+
+- `book`, `customer`, `loanDate` und `expectedReturn` sind Pflichtfelder
+- `expectedReturn` darf nicht vor `loanDate` liegen. Meldung: „Die Rückgabe muss nach dem Ausleihdatum liegen.“
+
+## Criticality in der Admin App
+
+Die Spalte `status` in der Tabelle wird farbig:
+
+- `RETURNED` grün
+- `OVERDUE` rot
+- sonst neutral
+
+## Tipps
+
+- Vorlage: [srv/annotations/CustomerService/labels.cds](srv/annotations/CustomerService/labels.cds), [srv/annotations/CustomerService/validation.cds](srv/annotations/CustomerService/validation.cds) und die Spalte `stock` in [app/customer_app/annotations.cds](app/customer_app/annotations.cds)
+- Ordnerstruktur beachten: `srv/annotations/AdminService/...`
+- Zwei Felder vergleichen: `@assert` mit `case when expectedReturn < loanDate then '...' end`
+- Criticality-Werte: 0 = neutral, 1 = rot, 2 = gelb, 3 = grün
 
 ## Testen
 
-- `cds watch` → <http://localhost:4004>, dort unter „Web Apps“ die Admin App öffnen
-- In der Tabelle und in der Kopfzeile stehen Namen statt UUIDs
-- „Erstellen“ legt eine neue Ausleihe an
+- Admin App: Labels in Tabelle und Object Page, farbiger Status
+- Neue Ausleihe mit Rückgabe vor dem Ausleihdatum anlegen → Fehlermeldung beim Speichern
